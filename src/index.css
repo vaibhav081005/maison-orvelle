@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-silk-ivory: #fbf9fd;
+  --color-silk-lilac: #f3eef9;
+  --color-silk-wisteria: #e8dff4;
+  --color-orchid-mist: #d4c4ec;
+  --color-orchid-deep: #b69edc;
+
+  --color-plum-obsidian: #1b0d2e;
+  --color-plum-royal: #341a55;
+  --color-plum-muted: #614b78;
+  --color-plum-whisper: #947ead;
+
+  --color-amethyst-night: #11071e;
+  --color-amethyst-velvet: #1d0e33;
+  --color-amethyst-dusk: #2c1749;
+
+  --color-gold-bright: #f5e2b5;
+  --color-gold-champagne: #c9a46b;
+  --color-gold-rose: #d4a696;
+  --color-gold-burnished: #987236;
+}
+
+:root {
+  color-scheme: light;
+  --silk-ivory: #fbf9fd;
+  --silk-lilac: #f3eef9;
+  --silk-wisteria: #e8dff4;
+  --orchid-mist: #d4c4ec;
+  --plum-obsidian: #1b0d2e;
+  --plum-royal: #341a55;
+  --plum-muted: #614b78;
+  --amethyst-night: #11071e;
+  --amethyst-velvet: #1d0e33;
+  --gold-bright: #f5e2b5;
+  --gold-champagne: #c9a46b;
+  --gold-burnished: #987236;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--silk-ivory);
+  color: var(--plum-obsidian);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--silk-ivory);
+  color: var(--plum-obsidian);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Custom desktop reticle hides default cursor only when enabled on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor input[type="range"] {
+    cursor: none !important;
+  }
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f3eef9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b69edc, #c9a46b);
+  border-radius: 999px;
+}
+
+/* Hairline metallic selection */
+::selection {
+  background-color: rgba(201, 164, 107, 0.28);
+  color: #1b0d2e;
+}
+
+/* Editorial typography utilities */
+.font-display {
+  font-family: var(--font-serif);
+  font-feature-settings: "liga" 1, "kern" 1, "dlig" 1;
+}
+
+/* Subtle silk grain texture overlay */
+.silk-grain {
+  background-image: radial-gradient(rgba(52, 26, 85, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.silk-noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shimmering champagne-gold metallic text */
+.text-gold-foil {
+  background: linear-gradient(
+    115deg,
+    #8f6a2f 0%,
+    #c9a46b 26%,
+    #f6e5bc 48%,
+    #b78e4e 72%,
+    #8f6a2f 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shimmer 7s linear infinite;
+}
+
+.text-plum-velvet {
+  background: linear-gradient(
+    135deg,
+    #1b0d2e 0%,
+    #3d1e68 42%,
+    #251042 75%,
+    #583287 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes foil-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Infinite marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Delicate orbital ellipse spin */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 48s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 62s linear infinite;
+}
+
+/* Soft floating pendulum for suspended pendant */
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.6deg) translateY(7px);
+  }
+}
+
+.animate-gentle-sway {
+  transform-origin: top center;
+  animation: gentle-sway 7.5s ease-in-out infinite;
+}
+
+/* Soft twinkle for stars */
+@keyframes star-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(18deg);
+  }
+}
+
+.animate-star-pulse {
+  animation: star-pulse 4.2s ease-in-out infinite;
+}
+
+/* Frosted glass pearl pill */
+.glass-pearl {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(243, 238, 249, 0.54) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 36px -16px rgba(36, 16, 64, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-nocturne {
+  background: linear-gradient(
+    135deg,
+    rgba(39, 20, 68, 0.68) 0%,
+    rgba(19, 9, 34, 0.76) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 204, 248, 0.18);
+  box-shadow:
+    0 20px 50px -20px rgba(6, 2, 14, 0.65),
+    inset 0 1px 0 rgba(245, 226, 181, 0.18);
+}
+
+/* Hotspot golden ripple */
+@keyframes hotspot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-hotspot-ping {
+  animation: hotspot-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom sleek range slider for gemstone light simulator */
+input[type="range"].orvelle-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(201, 164, 107, 0.3), rgba(245, 226, 181, 0.9), rgba(182, 158, 220, 0.45));
+  outline: none;
+}
+
+input[type="range"].orvelle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fbf3df, #c9a46b);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(201, 164, 107, 0.25), 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+input[type="range"].orvelle-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.22);
+}
+
+input[type="range"].orvelle-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fbf3df, #c9a46b);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(201, 164, 107, 0.25), 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* Embossed foil effect on the interactive velvet box */
+.embossed-gold {
+  background: linear-gradient(180deg, #f9ebd0 0%, #c9a46b 52%, #8e692f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+/* Respect reduced motion preferences gracefully */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-gentle-sway,
+  .animate-star-pulse,
+  .animate-hotspot-ping,
+  .text-gold-foil {
+    animation: none !important;
+  }
+}
