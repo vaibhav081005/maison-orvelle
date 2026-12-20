@@ -1,5 +1,8 @@
 # Maison Orvélle — Haute Joaillerie · Paris
 
+**Live Demo:** [maison-orvelle-three.vercel.app](https://maison-orvelle-three.vercel.app/)  
+**Repository:** [github.com/vaibhav081005/maison-orvelle](https://github.com/vaibhav081005/maison-orvelle)
+
 An ultra-modernist luxury jewellery e-commerce UI & animation showcase crafted for **The UI Challenge**. Built around a luminous pearl-lavender silk, Carrara marble, deep royal-plum, champagne-gold, and nocturnal amethyst palette with bespoke campaign visuals and real-time 60fps interactive showcases.
 
 ## Signature Features & Animations
