@@ -6,10 +6,10 @@ import type { HeroMood } from '../types';
 
 const NAV_LINKS = [
   { label: 'Collection', href: '#collection' },
+  { label: 'Day Dial', href: '#hours' },
   { label: '3D Prism', href: '#nocturne' },
-  { label: 'Runway', href: '#runway' },
+  { label: 'Swipe Edit', href: '#discover' },
   { label: 'Atelier', href: '#atelier' },
-  { label: 'Coffret', href: '#gifting' },
 ];
 
 export function Navbar({

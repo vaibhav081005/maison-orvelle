@@ -4,14 +4,17 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { crystalAudio } from '../utils/crystalAudio';
 
 const CHAPTERS = [
-  { id: 'top', code: '00', label: 'Salon', dark: false },
+  { id: 'top', code: '00', label: 'Maison', dark: false },
   { id: 'manifesto', code: '01', label: 'Ethos', dark: false },
-  { id: 'collection', code: '02', label: 'Cabinet', dark: false },
-  { id: 'nocturne', code: '03', label: '3D Prism', dark: true },
-  { id: 'runway', code: '04', label: 'Runway', dark: true },
-  { id: 'atelier', code: '05', label: 'Atelier', dark: false },
-  { id: 'lookbook', code: '06', label: 'Silhouette', dark: false },
-  { id: 'gifting', code: '07', label: 'Coffret', dark: false },
+  { id: 'hours', code: '02', label: 'Day Dial', dark: false },
+  { id: 'collection', code: '03', label: 'Vitrines', dark: false },
+  { id: 'nocturne', code: '04', label: '3D Prism', dark: true },
+  { id: 'runway', code: '05', label: 'Runway', dark: true },
+  { id: 'discover', code: '06', label: 'Swipe Edit', dark: false },
+  { id: 'hallmark', code: '07', label: 'Hallmark', dark: false },
+  { id: 'atelier', code: '08', label: 'Atelier', dark: false },
+  { id: 'solstice', code: '09', label: 'Solstice', dark: false },
+  { id: 'gifting', code: '10', label: 'Coffret', dark: false },
 ];
 
 export function ChapterRail({

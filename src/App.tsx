@@ -9,12 +9,17 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeBand } from './components/MarqueeBand';
 import { Manifesto } from './components/Manifesto';
+import { HourDial } from './components/HourDial';
 import { CollectionGallery } from './components/CollectionGallery';
 import { NocturneSalon } from './components/NocturneSalon';
 import { HorizontalRunway } from './components/HorizontalRunway';
+import { SwipeDeck } from './components/SwipeDeck';
+import { HallmarkSeal } from './components/HallmarkSeal';
 import { AtelierTimeline } from './components/AtelierTimeline';
+import { FannedShowcase } from './components/FannedShowcase';
 import { LookbookHotspots } from './components/LookbookHotspots';
 import { VelvetBoxReveal } from './components/VelvetBoxReveal';
+import { KineticWordmark } from './components/KineticWordmark';
 import { PressAndFooter } from './components/PressAndFooter';
 import { QuickViewModal } from './components/QuickViewModal';
 import { BagDrawer, WishlistDrawer, SearchOverlay } from './components/Drawers';
@@ -127,27 +132,22 @@ export default function App() {
 
   return (
     <div className="silk-noise relative min-h-screen bg-[#fbf9fd] text-[#1b0d2e]">
-      {/* Opening Velvet Curtain Preloader */}
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
-      {/* Custom Desktop Diamond Reticle & Dust Wake */}
       <DiamondDustTrail />
       <CustomCursor label={cursorLabel} />
 
-      {/* Top Scroll Progress Champagne Hairline */}
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
         className="fixed top-0 right-0 left-0 z-[130] h-[2px] bg-gradient-to-r from-[#b69edc] via-[#c9a46b] to-[#f5e2b5]"
       />
 
-      {/* Modernist Vertical Chapter Rail + Crystal Sound Toggle */}
       <ChapterRail
         soundOn={soundOn}
         onToggleSound={handleToggleSound}
         onCursor={setCursorLabel}
       />
 
-      {/* Persistent Floating Glass Navbar */}
       <Navbar
         mood={mood}
         bagCount={totalBagCount}
@@ -167,8 +167,8 @@ export default function App() {
         onCursor={setCursorLabel}
       />
 
-      {/* Main Editorial Flow */}
       <main>
+        {/* 00 Full-Bleed Sculptural Campaign Cover */}
         <Hero
           mood={mood}
           onMoodChange={setMood}
@@ -186,8 +186,18 @@ export default function App() {
 
         <MarqueeBand />
 
+        {/* 01 Scroll-Illuminated Manifesto */}
         <Manifesto />
 
+        {/* 02 Interactive 12-Hour Parisian Light Dial */}
+        <HourDial
+          pieces={JEWELLERY_PIECES}
+          onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
+          onAddToBag={(piece, metal) => handleAddToBag(piece, metal)}
+          onCursor={setCursorLabel}
+        />
+
+        {/* 03 Arched Glass Collection Vitrines */}
         <CollectionGallery
           pieces={JEWELLERY_PIECES}
           wishlistIds={wishlistIds}
@@ -199,6 +209,7 @@ export default function App() {
 
         <MarqueeBand dark />
 
+        {/* 04 Nocturne 3D Light Chamber + Blueprint X-Ray Comparator */}
         <NocturneSalon
           pieces={JEWELLERY_PIECES}
           onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
@@ -206,14 +217,38 @@ export default function App() {
           onCursor={setCursorLabel}
         />
 
+        {/* 05 Pinned Vertical-to-Horizontal Grand Runway */}
         <HorizontalRunway
           pieces={JEWELLERY_PIECES}
           onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
           onCursor={setCursorLabel}
         />
 
+        {/* 06 Swipeable Physics Card Deck ("Find Your Obsession") */}
+        <SwipeDeck
+          pieces={JEWELLERY_PIECES}
+          wishlistIds={wishlistIds}
+          onOpenWishlist={() => setWishlistOpen(true)}
+          onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
+          onAddToBag={(piece, metal) => handleAddToBag(piece, metal)}
+          onToggleWishlist={handleToggleWishlist}
+          onCursor={setCursorLabel}
+        />
+
+        {/* 07 Interactive Engraved Hallmark & Provenance Medallion */}
+        <HallmarkSeal />
+
+        {/* 08 Interactive Place Vendôme Atelier Timeline */}
         <AtelierTimeline onCursor={setCursorLabel} />
 
+        {/* 09 Fanned Solstice Edit Carousel */}
+        <FannedShowcase
+          pieces={JEWELLERY_PIECES}
+          onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
+          onCursor={setCursorLabel}
+        />
+
+        {/* 10 Editorial Lookbook Silhouette Hotspots */}
         <LookbookHotspots
           pieces={JEWELLERY_PIECES}
           onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
@@ -221,9 +256,14 @@ export default function App() {
           onCursor={setCursorLabel}
         />
 
+        {/* 11 Interactive 3D Hinged Velvet Coffret Reveal */}
         <VelvetBoxReveal pieces={JEWELLERY_PIECES} onCursor={setCursorLabel} />
+
+        {/* 12 Kinetic Liquid-Wave Serif Signature */}
+        <KineticWordmark />
       </main>
 
+      {/* Press + Physically Debossed Marble & Molten Gold-Amethyst Footer */}
       <PressAndFooter onCursor={setCursorLabel} />
 
       {/* Interactive Modals & Drawers */}
@@ -265,7 +305,6 @@ export default function App() {
         onInspect={(piece, metal) => setInspectTarget({ piece, metal })}
       />
 
-      {/* Ephemeral Silk Toast Notification */}
       <AnimatePresence>
         {toast && (
           <motion.div
